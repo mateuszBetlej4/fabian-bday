@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎂 FABIAN'S BIRTHDAY BASH 🎂</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Bebas+Neue&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bmw-blue: #0066b1;
+        --bmw-purple: #6b3fa0;
+        --bmw-red: #e32636;
+        --neon-pink: #ff10f0;
+        --neon-cyan: #00ffff;
+        --gold: #ffd700;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(
+          135deg,
+          #0a0a0a 0%,
+          #1a1a2e 50%,
+          #16213e 100%
+        );
+        font-family: "Orbitron", sans-serif;
+        overflow-x: hidden;
+        color: white;
+      }
+
+      /* Animated Background */
+      .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .bg-animation::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            circle at 20% 80%,
+            var(--bmw-blue) 0%,
+            transparent 25%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            var(--bmw-purple) 0%,
+            transparent 25%
+          ),
+          radial-gradient(circle at 50% 50%, var(--bmw-red) 0%, transparent 30%);
+        animation: bgRotate 20s linear infinite;
+        opacity: 0.3;
+      }
+
+      @keyframes bgRotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Confetti */
+      .confetti {
+        position: fixed;
+        width: 15px;
+        height: 15px;
+        top: -20px;
+        animation: confettiFall linear forwards;
+        z-index: 1000;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Main Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 60px 20px;
+        position: relative;
+      }
+
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(3rem, 10vw, 8rem);
+        background: linear-gradient(
+          45deg,
+          var(--bmw-blue),
+          var(--neon-cyan),
+          var(--bmw-purple),
+          var(--neon-pink)
+        );
+        background-size: 300% 300%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 3s ease infinite;
+        text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+        letter-spacing: 5px;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .hero .subtitle {
+        font-size: clamp(1rem, 3vw, 1.5rem);
+        color: var(--gold);
+        margin-top: 20px;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.05);
+        }
+      }
+
+      /* BMW Logo Animation */
+      .bmw-badge {
+        width: 200px;
+        height: 200px;
+        margin: 40px auto;
+        position: relative;
+        animation: spin3d 4s ease-in-out infinite;
+      }
+
+      .bmw-badge img {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 0 30px var(--bmw-blue))
+          drop-shadow(0 0 60px rgba(0, 102, 177, 0.5));
+        object-fit: contain;
+      }
+
+      @keyframes spin3d {
+        0%,
+        100% {
+          transform: perspective(500px) rotateY(0deg);
+        }
+        50% {
+          transform: perspective(500px) rotateY(360deg);
+        }
+      }
+
+      /* FIFA Card */
+      .fifa-card {
+        width: 350px;
+        margin: 50px auto;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 40px rgba(0, 180, 255, 0.6),
+          0 0 80px rgba(0, 180, 255, 0.3);
+        animation: cardFloat 3s ease-in-out infinite;
+        transition: transform 0.3s ease;
+      }
+
+      .fifa-card img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .fifa-card:hover {
+        transform: scale(1.05) rotateY(5deg);
+      }
+
+      @keyframes cardFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotateX(0);
+        }
+        50% {
+          transform: translateY(-20px) rotateX(5deg);
+        }
+      }
+
+      .fifa-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        animation: shine 3s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          left: -100%;
+        }
+        50%,
+        100% {
+          left: 100%;
+        }
+      }
+
+      /* Sections */
+      .section {
+        margin: 80px 0;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+      }
+
+      .section-title {
+        font-family: "Permanent Marker", cursive;
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 20px var(--neon-cyan);
+      }
+
+      /* Family Section */
+      .family-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+      }
+
+      .family-card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.1),
+          rgba(255, 215, 0, 0.05)
+        );
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px solid var(--gold);
+        transition: all 0.3s ease;
+      }
+
+      .family-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+      }
+
+      .family-emoji {
+        font-size: 4rem;
+        margin-bottom: 15px;
+      }
+
+      .family-text {
+        color: var(--gold);
+        font-size: 1.1rem;
+      }
+
+      /* Patryk Roast Section */
+      .roast-section {
+        background: linear-gradient(
+          135deg,
+          rgba(227, 38, 54, 0.2),
+          rgba(227, 38, 54, 0.05)
+        );
+        border: 2px solid var(--bmw-red);
+      }
+
+      .roast-title {
+        color: var(--bmw-red) !important;
+        text-shadow: 0 0 20px var(--bmw-red) !important;
+      }
+
+      .roast-messages {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .roast-bubble {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        border-radius: 20px;
+        border-left: 4px solid var(--bmw-red);
+        font-family: "Permanent Marker", cursive;
+        font-size: 1.2rem;
+        opacity: 0;
+        transform: translateX(-50px);
+        animation: slideIn 0.5s forwards;
+      }
+
+      .roast-bubble:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .roast-bubble:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .roast-bubble:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .roast-bubble:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .roast-bubble:nth-child(5) {
+        animation-delay: 1s;
+      }
+
+      @keyframes slideIn {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* BMW M Stripes */
+      .m-stripes {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        margin: 30px 0;
+      }
+
+      .m-stripe {
+        width: 100px;
+        height: 10px;
+        border-radius: 5px;
+      }
+
+      .m-stripe:nth-child(1) {
+        background: #0066b1;
+      }
+      .m-stripe:nth-child(2) {
+        background: #6b3fa0;
+      }
+      .m-stripe:nth-child(3) {
+        background: #e32636;
+      }
+
+      /* Birthday Message */
+      .birthday-message {
+        text-align: center;
+        padding: 60px 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.1),
+          transparent
+        );
+        border-radius: 30px;
+        margin: 50px 0;
+      }
+
+      .birthday-message h2 {
+        font-family: "Permanent Marker", cursive;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        color: var(--gold);
+        margin-bottom: 20px;
+        text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+      }
+
+      .birthday-message p {
+        font-size: 1.3rem;
+        line-height: 2;
+        max-width: 800px;
+        margin: 0 auto;
+        color: #ccc;
+      }
+
+      /* Counter */
+      .counter-section {
+        text-align: center;
+        padding: 40px;
+      }
+
+      .counter {
+        font-size: 5rem;
+        font-weight: 900;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 30px var(--neon-cyan);
+      }
+
+      .counter-label {
+        font-size: 1.5rem;
+        color: #888;
+        margin-top: 10px;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+      }
+
+      footer a {
+        color: var(--neon-cyan);
+        text-decoration: none;
+      }
+
+      /* Floating Elements */
+      .floating-emoji {
+        position: fixed;
+        font-size: 2rem;
+        animation: float 6s ease-in-out infinite;
+        z-index: 5;
+        opacity: 0.6;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-30px) rotate(10deg);
+        }
+        75% {
+          transform: translateY(30px) rotate(-10deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .fifa-card {
+          width: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-animation"></div>
+
+    <!-- Floating Emojis -->
+    <div class="floating-emoji" style="top: 10%; left: 5%">🎮</div>
+    <div class="floating-emoji" style="top: 30%; right: 8%">🚗</div>
+    <div class="floating-emoji" style="top: 60%; left: 3%">⚽</div>
+    <div class="floating-emoji" style="top: 80%; right: 5%">🎂</div>
+
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <h1>HAPPY BIRTHDAY FABIAN!</h1>
+        <p class="subtitle">🎉 THE LEGEND TURNS 28 TODAY 🎉</p>
+
+        <!-- BMW Badge -->
+        <div class="bmw-badge">
+          <img src="assets/BMW.svg" alt="BMW" />
+        </div>
+
+        <div class="m-stripes">
+          <div class="m-stripe"></div>
+          <div class="m-stripe"></div>
+          <div class="m-stripe"></div>
+        </div>
+      </section>
+
+      <!-- FIFA Card -->
+      <section>
+        <h2 class="section-title">⚽ A$AP MOB FC LEGEND ⚽</h2>
+        <div class="fifa-card">
+          <img src="assets/Fabian FIfa card.png" alt="Fabian FIFA Card" />
+        </div>
+      </section>
+
+      <!-- Family Section -->
+      <section class="section">
+        <h2 class="section-title">👨‍👩‍👦 THE BEST UNCLE EVER 👨‍👩‍👦</h2>
+        <div class="family-grid">
+          <div
+            class="family-card"
+            style="grid-column: span 2; max-width: 400px; margin: 0 auto"
+          >
+            <div class="family-emoji">👶👶</div>
+            <div class="family-text">
+              The coolest uncle to 2 lucky nephews who absolutely adore him!
+            </div>
+          </div>
+          <div
+            class="family-card"
+            style="grid-column: span 2; max-width: 400px; margin: 0 auto"
+          >
+            <div class="family-emoji">❤️</div>
+            <div class="family-text">Family man with the biggest heart</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patryk Roast Section -->
+      <section class="section roast-section">
+        <h2 class="section-title roast-title">
+          🔥 PATRYK APPRECIATION CORNER 🔥
+        </h2>
+        <p style="text-align: center; color: #888; margin-bottom: 30px">
+          (a.k.a. things that test Fabian's patience daily)
+        </p>
+        <div class="roast-messages">
+          <div class="roast-bubble">
+            "Actually, if you think about it LOGICALLY..." 🧠 - Patryk before
+            explaining why you're wrong
+          </div>
+          <div class="roast-bubble">
+            Fabian: *breathes*<br />Patryk: "See, that's where you're wrong" 🙄
+          </div>
+          <div class="roast-bubble">
+            Patryk has never lost an argument. Not because he's right, but
+            because he simply won't stop talking 📢
+          </div>
+          <div class="roast-bubble">
+            "I'm not saying I'm always right, I'm just saying I've never been
+            wrong" - Patryk, probably 💀
+          </div>
+          <div class="roast-bubble">
+            Despite the endless criticism... still the best homie 🤝❤️
+          </div>
+        </div>
+      </section>
+
+      <!-- Birthday Counter -->
+      <section class="counter-section">
+        <div class="counter" id="ageCounter">0</div>
+        <div class="counter-label">YEARS OF PURE LEGEND STATUS 🔥</div>
+      </section>
+
+      <!-- Birthday Message -->
+      <section class="birthday-message">
+        <h2>🎂 FROM YOUR BEST FRIEND 🎂</h2>
+        <p>
+          Yo Fabian! 28 years of being an absolute G! 🙌<br /><br />
+          From dominating FIFA with A$AP MOB FC, to flexing that BMW life, to
+          being the world's greatest uncle to those two little legends...<br /><br />
+          You make everything better just by being you (yes, even dealing with
+          Patryk 😂)<br /><br />
+          Here's to more wins, more airport drives, more gaming sessions, and
+          more memories together! 🚗💨<br /><br />
+          <strong style="color: var(--gold); font-size: 1.5rem"
+            >HAPPY 28TH BIRTHDAY KING! 👑</strong
+          >
+        </p>
+      </section>
+
+      <footer>
+        <p>Made with ❤️ for the birthday legend</p>
+        <p style="margin-top: 10px">
+          <a href="https://www.instagram.com/fabiaannx/" target="_blank"
+            >📸 @fabiaannx</a
+          >
+        </p>
+        <div class="m-stripes" style="margin-top: 20px">
+          <div class="m-stripe"></div>
+          <div class="m-stripe"></div>
+          <div class="m-stripe"></div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Confetti generator
+      function createConfetti() {
+        const colors = [
+          "#0066B1",
+          "#6B3FA0",
+          "#E32636",
+          "#FFD700",
+          "#00FFFF",
+          "#FF10F0",
+        ];
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        if (Math.random() > 0.5) {
+          confetti.style.borderRadius = "50%";
+        }
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+
+      // Initial confetti burst
+      for (let i = 0; i < 50; i++) {
+        setTimeout(createConfetti, i * 50);
+      }
+
+      // Continuous confetti
+      setInterval(createConfetti, 300);
+
+      // Age counter animation
+      function animateCounter(target) {
+        const counter = document.getElementById("ageCounter");
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            counter.textContent = target;
+            clearInterval(timer);
+          } else {
+            counter.textContent = Math.floor(current);
+          }
+        }, 30);
+      }
+
+      // Start counter when visible
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(28); // Fabian turns 28 on 14/01!
+            observer.disconnect();
+          }
+        });
+      });
+      observer.observe(document.getElementById("ageCounter"));
+
+      // Console message
+      console.log(
+        "%c🎂 HAPPY BIRTHDAY FABIAN! 🎂",
+        "font-size: 30px; color: gold; text-shadow: 2px 2px purple;"
+      );
+      console.log(
+        "%cYou found the secret console message! You absolute legend! 👑",
+        "font-size: 14px; color: cyan;"
+      );
+    </script>
+  </body>
+</html>
